@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Characters | Resident Evil Universe</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════════════════════ -->
+    <nav class="navbar">
+      <div class="nav-brand">RESIDENT EVIL UNIVERSE</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#games">Games</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#characters">Characters</a></li>
+        <li><a href="/characters-admin" class="nav-admin-link">Manage Characters</a></li>
+      </ul>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ADMIN PAGE HEADER
+    ═══════════════════════════════════════════════════════ -->
+    <div class="admin-page">
+      <div class="admin-header">
+        <h1 class="admin-title">MANAGE CHARACTERS</h1>
+        <p class="admin-subtitle">Add, edit or remove characters from the database.</p>
+      </div>
+
+      <!-- ─── ADD CHARACTER FORM ─────────────────────────────── -->
+      <div class="admin-card">
+        <h2 class="admin-card-title">ADD NEW CHARACTER</h2>
+
+        <!-- Error message (shown only when there is an error) -->
+        <% if (error) { %>
+          <div class="admin-error"><%= error %></div>
+        <% } %>
+
+        <form action="/characters-admin/add" method="POST" class="admin-form">
+
+          <div class="form-group">
+            <label for="name">Character Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Jill Valentine"
+              value="<%= formData.name %>"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="game">Game(s) Appeared In</label>
+            <input
+              type="text"
+              id="game"
+              name="game"
+              placeholder="e.g. Resident Evil & RE3: Nemesis"
+              value="<%= formData.game %>"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="image">Image URL or Path</label>
+            <input
+              type="text"
+              id="image"
+              name="image"
+              placeholder="e.g. /images/jill.jpeg or https://..."
+              value="<%= formData.image %>"
+            />
+          </div>
+
+          <button type="submit" class="admin-btn admin-btn-add">ADD CHARACTER</button>
+        </form>
+      </div>
+
+      <!-- ─── CHARACTERS TABLE ──────────────────────────────── -->
+      <div class="admin-card">
+        <h2 class="admin-card-title">ALL CHARACTERS (<%= characters.length %>)</h2>
+
+        <% if (characters.length === 0) { %>
+          <p class="admin-empty">No characters found. Add one above!</p>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Game(s)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% characters.forEach(function(character, index) { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td>
+                    <img
+                      src="<%= character.image %>"
+                      alt="<%= character.name %>"
+                      class="table-img"
+                      onerror="this.src='/images/placeholder.jpeg'"
+                    />
+                  </td>
+                  <td class="td-name"><%= character.name %></td>
+                  <td class="td-game"><%= character.game %></td>
+                  <td class="td-actions">
+                    <!-- Edit button -->
+                    <a
+                      href="/characters-admin/edit/<%= character._id %>"
+                      class="admin-btn admin-btn-edit"
+                    >EDIT</a>
+
+                    <!-- Delete form with JS confirm() -->
+                    <form
+                      action="/characters-admin/delete/<%= character._id %>"
+                      method="POST"
+                      class="delete-form"
+                      onsubmit="return confirm('Are you sure you want to delete <%= character.name %>? This cannot be undone.')"
+                    >
+                      <button type="submit" class="admin-btn admin-btn-delete">DELETE</button>
+                    </form>
+                  </td>
+                </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+
+    </div><!-- end .admin-page -->
+
+    <!-- ═══════════════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+      <p class="footer-copy">
+        &copy; 2026 Resident Evil Universe. All Rights Reserved.
+      </p>
+      <p class="footer-disclaimer">
+        This is an unofficial fan-made website. Resident Evil and all related
+        content are trademarks of Capcom Co., Ltd. and their respective owners.
+      </p>
+    </footer>
+
+  </body>
+</html>

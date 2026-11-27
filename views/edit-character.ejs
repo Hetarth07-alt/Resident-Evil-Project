@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Character | Resident Evil Universe</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════════════════════ -->
+    <nav class="navbar">
+      <div class="nav-brand">RESIDENT EVIL UNIVERSE</div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#games">Games</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#characters">Characters</a></li>
+        <li><a href="/characters-admin" class="nav-admin-link">Manage Characters</a></li>
+      </ul>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════
+         EDIT FORM
+    ═══════════════════════════════════════════════════════ -->
+    <div class="admin-page">
+      <div class="admin-header">
+        <h1 class="admin-title">EDIT CHARACTER</h1>
+        <p class="admin-subtitle">Update the details for <strong><%= character.name %></strong>.</p>
+      </div>
+
+      <div class="admin-card edit-card">
+
+        <!-- Current image preview -->
+        <div class="edit-preview">
+          <img
+            src="<%= character.image %>"
+            alt="<%= character.name %>"
+            class="edit-preview-img"
+            id="previewImg"
+            onerror="this.src='/images/placeholder.jpeg'"
+          />
+          <p class="preview-label">CURRENT IMAGE</p>
+        </div>
+
+        <!-- Error message -->
+        <% if (error) { %>
+          <div class="admin-error"><%= error %></div>
+        <% } %>
+
+        <!-- Edit form — POST to same route -->
+        <form action="/characters-admin/edit/<%= character._id %>" method="POST" class="admin-form">
+
+          <div class="form-group">
+            <label for="name">Character Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value="<%= character.name %>"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="game">Game(s) Appeared In</label>
+            <input
+              type="text"
+              id="game"
+              name="game"
+              value="<%= character.game %>"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="image">Image URL or Path</label>
+            <input
+              type="text"
+              id="image"
+              name="image"
+              value="<%= character.image %>"
+              oninput="document.getElementById('previewImg').src = this.value"
+            />
+          </div>
+
+          <div class="edit-actions">
+            <button type="submit" class="admin-btn admin-btn-add">SAVE CHANGES</button>
+            <a href="/characters-admin" class="admin-btn admin-btn-cancel">CANCEL</a>
+          </div>
+
+        </form>
+      </div>
+    </div><!-- end .admin-page -->
+
+    <!-- ═══════════════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+      <p class="footer-copy">
+        &copy; 2026 Resident Evil Universe. All Rights Reserved.
+      </p>
+      <p class="footer-disclaimer">
+        This is an unofficial fan-made website. Resident Evil and all related
+        content are trademarks of Capcom Co., Ltd. and their respective owners.
+      </p>
+    </footer>
+
+  </body>
+</html>

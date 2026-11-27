@@ -1,0 +1,718 @@
+/* public/css/style.css */
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESIDENT EVIL UNIVERSE — Dark Horror Theme
+   Fonts: Barlow Condensed (headings) + Inter (body)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0b0b0b;
+  color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── NAVBAR ────────────────────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #111;
+  border-bottom: 1px solid #292929;
+  padding: 0 40px;
+  height: 64px;
+}
+
+.nav-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #f5f5f5;
+}
+
+/* Admin link stands out slightly */
+.nav-admin-link {
+  color: #b30000 !important;
+  border: 1px solid #b30000;
+  padding: 5px 12px;
+  border-radius: 3px;
+  transition: background-color 0.2s, color 0.2s !important;
+}
+
+.nav-admin-link:hover {
+  background-color: #b30000 !important;
+  color: #fff !important;
+}
+
+/* ─── HERO ──────────────────────────────────────────────────────────────── */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: calc(100vh - 64px);
+  padding: 80px 80px;
+  background: linear-gradient(135deg, #0b0b0b 60%, #1a0000 100%);
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 4.5rem;
+  line-height: 1.0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #aaa;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 2px solid #b30000;
+  color: #b30000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.btn-outline:hover {
+  background-color: #b30000;
+  color: #fff;
+}
+
+.hero-logo {
+  flex: 0 0 auto;
+}
+
+.logo-img {
+  width: 320px;
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* ─── SECTIONS ──────────────────────────────────────────────────────────── */
+.section {
+  padding: 90px 80px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 2.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #b30000;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: #888;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* ─── GAMES GRID ────────────────────────────────────────────────────────── */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ─── CARD (shared by game and character) ───────────────────────────────── */
+.card {
+  background-color: #151515;
+  border: 1px solid #292929;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #b30000;
+}
+
+/* Game card image */
+.card-img-wrapper {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 18px;
+}
+
+.card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: #888;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.card-year {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b30000;
+}
+
+/* ─── ABOUT ─────────────────────────────────────────────────────────────── */
+.about-section {
+  background-color: #0f0f0f;
+  text-align: center;
+  border-top: 1px solid #1e1e1e;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.about-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  color: #999;
+  line-height: 1.9;
+  margin-top: 24px;
+}
+
+/* ─── CHARACTERS GRID ───────────────────────────────────────────────────── */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 22px;
+  text-align: center;
+  gap: 12px;
+}
+
+.character-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #292929;
+  transition: border-color 0.25s;
+}
+
+.card:hover .character-img {
+  border-color: #b30000;
+}
+
+.character-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+
+.character-game {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* ─── FOOTER ────────────────────────────────────────────────────────────── */
+.footer {
+  background-color: #0a0a0a;
+  border-top: 1px solid #1e1e1e;
+  padding: 40px 80px;
+  text-align: center;
+}
+
+.footer-copy {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.footer-disclaimer {
+  font-size: 0.78rem;
+  color: #3a3a3a;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ADMIN PAGES  (characters-admin.ejs & edit-character.ejs)
+═══════════════════════════════════════════════════════════════════════════ */
+
+.admin-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+}
+
+.admin-header {
+  margin-bottom: 40px;
+}
+
+.admin-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #b30000;
+  margin-bottom: 10px;
+}
+
+.admin-subtitle {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* ─── Admin Card (wrapper panel) ────────────────────────────────────────── */
+.admin-card {
+  background-color: #111;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  padding: 36px;
+  margin-bottom: 36px;
+}
+
+.admin-card-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  border-bottom: 1px solid #242424;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+/* ─── Error banner ──────────────────────────────────────────────────────── */
+.admin-error {
+  background-color: #2a0000;
+  border: 1px solid #b30000;
+  color: #ff6b6b;
+  padding: 12px 18px;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* ─── Admin Form ────────────────────────────────────────────────────────── */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.form-group input {
+  background-color: #0b0b0b;
+  border: 1px solid #333;
+  border-radius: 3px;
+  color: #f5f5f5;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #b30000;
+}
+
+.form-group input::placeholder {
+  color: #444;
+}
+
+/* ─── Admin Buttons ─────────────────────────────────────────────────────── */
+.admin-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.admin-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* Add / Save — blood red fill */
+.admin-btn-add {
+  background-color: #b30000;
+  color: #fff;
+  align-self: flex-start;
+}
+
+/* Edit — dark muted */
+.admin-btn-edit {
+  background-color: #2a2a2a;
+  color: #ccc;
+  border: 1px solid #3a3a3a;
+  font-size: 0.8rem;
+  padding: 7px 14px;
+}
+
+/* Delete — deep red outline */
+.admin-btn-delete {
+  background-color: transparent;
+  color: #b30000;
+  border: 1px solid #b30000;
+  font-size: 0.8rem;
+  padding: 7px 14px;
+}
+
+.admin-btn-delete:hover {
+  background-color: #b30000;
+  color: #fff;
+  opacity: 1;
+}
+
+/* Cancel — neutral */
+.admin-btn-cancel {
+  background-color: #1c1c1c;
+  color: #aaa;
+  border: 1px solid #333;
+}
+
+/* ─── Table ─────────────────────────────────────────────────────────────── */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid #252525;
+}
+
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #1c1c1c;
+  color: #ccc;
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover td {
+  background-color: #151515;
+}
+
+.table-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #333;
+}
+
+.td-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+}
+
+.td-game {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.td-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.delete-form {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-empty {
+  color: #555;
+  font-size: 0.95rem;
+  padding: 10px 0;
+}
+
+/* ─── Edit page specific ────────────────────────────────────────────────── */
+.edit-card {
+  max-width: 640px;
+}
+
+.edit-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.edit-preview-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #333;
+}
+
+.preview-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── ≤ 1050px: 2-column game grid ─────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .games-grid,
+  .characters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 60px 48px;
+  }
+
+  .section {
+    padding: 70px 48px;
+  }
+}
+
+/* ─── ≤ 700px: 1-column, stacked layout ────────────────────────────────── */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 48px 24px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .logo-img {
+    width: 200px;
+  }
+
+  .section {
+    padding: 50px 24px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .games-grid,
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding: 30px 24px;
+  }
+
+  .admin-page {
+    padding: 40px 20px 60px;
+  }
+
+  .admin-card {
+    padding: 24px 18px;
+  }
+
+  .td-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

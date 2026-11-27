@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resident Evil Universe</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+
+    <!-- ═══════════════════════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════════════════════ -->
+    <nav class="navbar">
+      <div class="nav-brand">RESIDENT EVIL UNIVERSE</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="/characters-admin" class="nav-admin-link">Manage Characters</a></li>
+      </ul>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">WELCOME TO<br />RESIDENT EVIL UNIVERSE</h1>
+        <p class="hero-subtitle">
+          Step into the terrifying world of survival horror. Explore every
+          mainline Resident Evil game, from the haunted Spencer Mansion to the
+          fog-covered village of Eastern Europe.
+        </p>
+        <a href="#games" class="btn-outline">EXPLORE GAMES</a>
+      </div>
+      <div class="hero-logo">
+        <img src="/images/re-logo.webp" alt="Resident Evil / Umbrella Logo" class="logo-img" />
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         GAMES SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="games" class="section">
+      <div class="section-header">
+        <h2 class="section-title">THE RESIDENT EVIL COLLECTION</h2>
+        <p class="section-desc">
+          Ten iconic entries spanning three decades of survival horror.
+          Each game redefines fear in its own way.
+        </p>
+      </div>
+
+      <div class="games-grid">
+        <% games.forEach(function(game) { %>
+        <div class="card game-card">
+          <div class="card-img-wrapper">
+            <img src="<%= game.image %>" alt="<%= game.title %>" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= game.title %></h3>
+            <p class="card-desc"><%= game.description %></p>
+            <span class="card-year">RELEASE YEAR: <%= game.releaseYear %></span>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ABOUT SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="about" class="section about-section">
+      <div class="about-inner">
+        <h2 class="section-title">ABOUT RESIDENT EVIL UNIVERSE</h2>
+        <p class="about-text">
+          Resident Evil Universe is a fan-made website dedicated to celebrating
+          the iconic survival horror franchise created by Capcom. This site
+          showcases the mainline game series, its legendary characters, and the
+          rich lore that has terrified players for over 25 years. This is a
+          passion project built by fans, for fans — no official affiliation with
+          Capcom whatsoever.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         CHARACTERS SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="characters" class="section">
+      <div class="section-header">
+        <h2 class="section-title">ICONIC CHARACTERS</h2>
+        <p class="section-desc">
+          The heroes and monsters who define the Resident Evil saga.
+        </p>
+      </div>
+
+      <div class="characters-grid">
+        <% characters.forEach(function(character) { %>
+        <div class="card character-card">
+          <img
+            src="<%= character.image %>"
+            alt="<%= character.name %>"
+            class="character-img"
+          />
+          <h3 class="character-name"><%= character.name %></h3>
+          <p class="character-game"><%= character.game %></p>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+      <p class="footer-copy">
+        &copy; 2026 Resident Evil Universe. All Rights Reserved.
+      </p>
+      <p class="footer-disclaimer">
+        This is an unofficial fan-made website. Resident Evil and all related
+        content are trademarks of Capcom Co., Ltd. and their respective owners.
+      </p>
+    </footer>
+
+  </body>
+</html>
